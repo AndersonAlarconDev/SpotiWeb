@@ -1,5 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: SpotiWeb - Lectura en teléfono
+! Version: 2
+! Expires: 1 day
 ! Description: Estilos visuales para el reproductor de escritorio de Spotify en Brave para Android.
 ! En listas virtualizadas se conserva la altura de las filas para mantener el desplazamiento.
 open.spotify.com##[data-testid="tracklist-row"] a[href*="/track/"]:style(font-size: max(1em, 19px) !important; line-height: 1.15 !important;)
@@ -9,3 +11,16 @@ open.spotify.com##[data-testid="now-playing-widget"] a[href*="/artist/"]:style(f
 open.spotify.com##main h1:style(font-size: clamp(26px, 4vw, 44px) !important; line-height: 1.12 !important; overflow-wrap: anywhere !important; white-space: normal !important;)
 open.spotify.com##main h2:style(font-size: clamp(21px, 2.6vw, 30px) !important; line-height: 1.18 !important; white-space: normal !important;)
 open.spotify.com##[data-testid="tracklist-row"] [role="gridcell"]:style(min-width: 0 !important;)
+! Inicio: dos accesos por fila y portadas que se recorren horizontalmente.
+open.spotify.com##main :is(div,section):has(> [data-testid="shortcut"] + [data-testid="shortcut"]):style(display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important;)
+open.spotify.com##main [data-testid="shortcut"]:style(min-width: 0 !important; border-radius: 5px !important; overflow: hidden !important;)
+open.spotify.com##main :is(div,ul):has(> [data-encore-id="card"] + [data-encore-id="card"]):style(display: grid !important; grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: minmax(120px,39%) !important; gap: 10px !important; overflow-x: auto !important; scroll-snap-type: x proximity !important;)
+open.spotify.com##main [data-encore-id="card"]:style(scroll-snap-align: start !important; min-width: 0 !important;)
+! Reproductor: información, botones con progreso, y acciones secundarias en tres filas.
+open.spotify.com##[data-testid="now-playing-bar"]:has([data-testid="player-controls"]):style(height: auto !important; background-color: #080808 !important; border-top: 1px solid #454545 !important;)
+open.spotify.com##[data-testid="now-playing-bar"]:has(> :first-child [data-testid="now-playing-widget"]):has(> :nth-child(2) [data-testid="player-controls"]):style(display: grid !important; grid-template-columns: minmax(0,1fr) !important; justify-items: center !important; gap: 3px !important; padding-block: 4px !important;)
+open.spotify.com##[data-testid="now-playing-bar"]:has(> :first-child [data-testid="now-playing-widget"]):has(> :nth-child(2) [data-testid="player-controls"]) > *:style(width: 100% !important; min-width: 0 !important; max-width: none !important; justify-content: center !important;)
+open.spotify.com##[data-testid="now-playing-bar"] :is(div,section):has(> :first-child [data-testid="now-playing-widget"]):has(> :nth-child(2) [data-testid="player-controls"]):style(display: grid !important; grid-template-columns: minmax(0,1fr) !important; justify-items: center !important; gap: 3px !important; height: auto !important; padding-block: 4px !important;)
+open.spotify.com##[data-testid="now-playing-bar"] :is(div,section):has(> :first-child [data-testid="now-playing-widget"]):has(> :nth-child(2) [data-testid="player-controls"]) > *:style(width: 100% !important; min-width: 0 !important; max-width: none !important; justify-content: center !important;)
+open.spotify.com##[data-testid="now-playing-widget"]:style(justify-content: center !important; gap: 10px !important;)
+open.spotify.com##[data-testid="playback-progressbar"]:style(min-width: 0 !important; width: 100% !important;)
