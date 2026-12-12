@@ -23,10 +23,10 @@ jobs:
       matrix:
         variant: ${{ fromJSON(inputs.variant == 'debug' && '["debug"]' || inputs.variant == 'release' && '["release"]' || '["debug","release"]') }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -37,7 +37,7 @@ jobs:
           fi
       - name: Compilar, firmar y verificar
         run: bash android/build.sh ${{ matrix.variant }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: SpotiWeb-${{ matrix.variant }}
           path: android/out/SpotiWeb-${{ matrix.variant }}.apk
