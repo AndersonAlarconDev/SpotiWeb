@@ -1,0 +1,8 @@
+SpotiWeb.exe
+SpotiWeb.ico
+*.jks
+*.keystore
+*.apk
+*.idsig
+android/out/
+local.properties
