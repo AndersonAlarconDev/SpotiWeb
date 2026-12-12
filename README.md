@@ -1,22 +1,20 @@
 # SpotiWeb
 
-Abre el reproductor oficial de Spotify con Brave en Android y Windows. La interfaz, el inicio de sesión y la reproducción dependen de Spotify y de la compatibilidad del navegador.
+## SpotiWeb Player para Android
 
-## Android
+La versión 2.0 abre el reproductor web oficial de Spotify en Android System WebView sin barra del navegador. Requiere Android 8 o posterior, WebView actualizado y conexión a Internet. Se instala junto al lanzador de Brave 1.1 con un identificador diferente.
 
-Requiere Android 8 o posterior y Brave estable. Abre SpotiWeb para solicitar una pestaña personalizada de Brave en `https://open.spotify.com/`. Si falta Brave, el lanzador ofrece abrir su ficha en Google Play. El APK no contiene un reproductor propio ni solicita permisos de red.
-
-Desde la versión 1.1 se solicita a Brave ocultar la barra de direcciones al deslizar hacia arriba en una página con desplazamiento. Brave controla la visibilidad de la barra. Puede permanecer visible si Spotify desplaza solo un panel interno.
+Inicia sesión directamente en Spotify dentro de Player, preferiblemente por correo. Las cookies persistentes y el almacenamiento web se guardan en el perfil privado de la aplicación. No se importan las sesiones de Brave. Spotify puede pedir una nueva autenticación. Borrar los datos o desinstalar Player elimina el perfil. Los accesos de proveedores externos y el audio protegido dependen de la compatibilidad de Spotify con WebView. Se permite el identificador de medios protegidos solo para el reproductor de Spotify.
 
 ### Compilar y descargar
 
-1. Abre [SpotiWeb Android](https://github.com/AndersonAlarconDev/SpotiWeb/actions/workflows/android.yml) y elige **Run workflow** en la rama `main`.
-2. Selecciona `both`, `debug` o `release`. Los cambios en Android o en el flujo que llegan a main también compilan ambas variantes.
-3. En **Artifacts**, descarga y descomprime **SpotiWeb-debug** o **SpotiWeb-release**. Pueden instalarse juntos. Release desactiva la depuración.
+1. Abre [SpotiWeb Android](https://github.com/AndersonAlarconDev/SpotiWeb/actions/workflows/android.yml) y elige **Run workflow** en main.
+2. Selecciona both, debug o release. Los cambios en Android o en el flujo que llegan a main también compilan ambas variantes.
+3. En **Artifacts**, descarga y descomprime SpotiWeb-release. Instala las nuevas versiones sobre la anterior para conservar los datos de Player.
 
-**Firma de prueba.** Actions genera una clave temporal por compilación y verifica cada APK. Para instalar otra compilación de la misma variante con una clave diferente, primero tendrás que desinstalar la anterior. La firma temporal no sirve para distribuir actualizaciones en Play Store.
+Release usa la firma estable de SPOTIWEB_RELEASE_SIGNING en GitHub Actions y verifica el certificado. Debug tiene firma temporal y datos separados. No publiques el almacén de claves ni su contraseña.
 
-Para compilar en Linux usa JDK 17, zip, OpenSSL y Android SDK con la plataforma 35 y Build Tools 35.0.0. Define `ANDROID_HOME` y ejecuta `bash android/build.sh release` o `bash android/build.sh debug`. El resultado queda en `android/out/`. Para conservar la firma local, define `SIGNING_STORE` con una ruta absoluta a tu almacén, `SIGNING_ALIAS` y `SIGNING_PASSWORD` con la contraseña común del almacén y la clave. Mantén la clave fuera del repositorio.
+Para compilar en Linux usa JDK 17, zip, OpenSSL y Android SDK con plataforma 35 y Build Tools 35.0.0. Define ANDROID_HOME y ejecuta bash android/build.sh debug. Para release define SIGNING_STORE con una ruta absoluta, SIGNING_ALIAS y SIGNING_PASSWORD con la contraseña común del almacén y la clave. Ejecuta bash android/build.sh release. El resultado queda en android/out/.
 
 ## Uso en Windows
 
@@ -45,3 +43,4 @@ El script genera el icono y compila SpotiWeb.cs con el compilador de .NET Framew
 El código 0 indica que se encontró Brave. Esta prueba no comprueba la conexión ni el audio.
 
 Proyecto independiente sin afiliación con Spotify ni Brave.
+
