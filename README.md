@@ -6,6 +6,8 @@ Abre el reproductor oficial de Spotify con Brave en Android y Windows. La interf
 
 Requiere Android 8 o posterior y Brave estable. Abre SpotiWeb para solicitar una pestaña personalizada de Brave en `https://open.spotify.com/`. Si falta Brave, el lanzador ofrece abrir su ficha en Google Play. El APK no contiene un reproductor propio ni solicita permisos de red.
 
+Desde la versión 1.1 se solicita a Brave ocultar la barra de direcciones al deslizar hacia arriba en una página con desplazamiento. Brave controla la visibilidad de la barra. Puede permanecer visible si Spotify desplaza solo un panel interno.
+
 ### Compilar y descargar
 
 1. Abre [SpotiWeb Android](https://github.com/AndersonAlarconDev/SpotiWeb/actions/workflows/android.yml) y elige **Run workflow** en la rama `main`.

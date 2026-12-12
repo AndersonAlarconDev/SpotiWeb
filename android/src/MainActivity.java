@@ -18,6 +18,8 @@ public final class MainActivity extends Activity {
         // The Custom Tabs protocol accepts a null session for a standalone launch.
         Bundle options = new Bundle();
         options.putBinder("android.support.customtabs.extra.SESSION", null);
+        // Brave controls when the toolbar collapses and restores it on reverse scroll.
+        options.putBoolean("android.support.customtabs.extra.ENABLE_URLBAR_HIDING", true);
         options.putInt("android.support.customtabs.extra.TOOLBAR_COLOR", 0xff121212);
         player.putExtras(options);
         try {
