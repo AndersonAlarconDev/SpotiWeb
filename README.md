@@ -2,7 +2,9 @@
 
 ## SpotiWeb Player para Android
 
-La versión 2.1 abre Spotify Web en una pestaña personalizada de Brave para Android. Utiliza la sesión de Brave. La sesión privada de WebView de la versión 2.0 no se transfiere. Brave controla la barra de direcciones, el modo de escritorio y los estilos del sitio.
+La versión 2.0 abre el reproductor web oficial de Spotify en Android System WebView sin barra del navegador. Requiere Android 8 o posterior, WebView actualizado y conexión a Internet. Se instala junto al lanzador de Brave 1.1 con un identificador diferente.
+
+Inicia sesión directamente en Spotify dentro de Player, preferiblemente por correo. Las cookies persistentes y el almacenamiento web se guardan en el perfil privado de la aplicación. No se importan las sesiones de Brave. Spotify puede pedir una nueva autenticación. Borrar los datos o desinstalar Player elimina el perfil. Los accesos de proveedores externos y el audio protegido dependen de la compatibilidad de Spotify con WebView. Se permite el identificador de medios protegidos solo para el reproductor de Spotify.
 
 ### Compilar y descargar
 
