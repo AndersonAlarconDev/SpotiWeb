@@ -1,0 +1,11 @@
+[Adblock Plus 2.0]
+! Title: SpotiWeb - Lectura en teléfono
+! Description: Estilos visuales para el reproductor de escritorio de Spotify en Brave para Android.
+! En listas virtualizadas se conserva la altura de las filas para mantener el desplazamiento.
+open.spotify.com##[data-testid="tracklist-row"] a[href*="/track/"]:style(font-size: max(1em, 19px) !important; line-height: 1.15 !important;)
+open.spotify.com##[data-testid="tracklist-row"] a[href*="/artist/"]:style(font-size: max(1em, 16px) !important; line-height: 1.15 !important;)
+open.spotify.com##[data-testid="now-playing-widget"] a[href*="/track/"]:style(font-size: max(1em, 19px) !important;)
+open.spotify.com##[data-testid="now-playing-widget"] a[href*="/artist/"]:style(font-size: max(1em, 16px) !important;)
+open.spotify.com##main h1:style(font-size: clamp(26px, 4vw, 44px) !important; line-height: 1.12 !important; overflow-wrap: anywhere !important; white-space: normal !important;)
+open.spotify.com##main h2:style(font-size: clamp(21px, 2.6vw, 30px) !important; line-height: 1.18 !important; white-space: normal !important;)
+open.spotify.com##[data-testid="tracklist-row"] [role="gridcell"]:style(min-width: 0 !important;)
