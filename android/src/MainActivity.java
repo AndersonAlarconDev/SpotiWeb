@@ -48,6 +48,13 @@ public final class MainActivity extends Activity {
         setContentView(root);
 
         WebSettings settings = player.getSettings();
+        String engineVersion = WebView.getCurrentWebViewPackage().versionName;
+        settings.setUserAgentString("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            + "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/" + engineVersion + " Safari/537.36");
+        settings.setUseWideViewPort(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
@@ -91,6 +98,16 @@ public final class MainActivity extends Activity {
 
             @Override public void onPageFinished(WebView view, String url) {
                 loading.setVisibility(View.GONE);
+                if ("open.spotify.com".equals(Uri.parse(url).getHost())) {
+                    view.evaluateJavascript("(function(){if(document.getElementById('spotiweb-layout'))return;"
+                        + "var s=document.createElement('style');s.id='spotiweb-layout';"
+                        + "s.textContent='@media(orientation:portrait){"
+                        + "aside[data-testid=now-playing-bar],aside[data-testid=now-playing-bar]>div:first-child{height:auto!important;flex-direction:column!important}"
+                        + "aside[data-testid=now-playing-bar]>div:first-child>div{width:100%!important;max-width:none!important}"
+                        + "[data-testid*=now-playing-widget]{justify-content:center!important}"
+                        + "[data-testid=general-controls] button{min-height:40px!important;min-width:40px!important}"
+                        + "}';document.head.appendChild(s)})()", null);
+                }
                 CookieManager.getInstance().flush();
             }
 
